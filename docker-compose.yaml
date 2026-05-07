@@ -1,0 +1,16 @@
+services:
+  blazor-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: blazor_sqlite_container
+    ports:
+      - "8080:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # This overrides your appsettings.json to use the path inside the container
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/app.db
+    volumes:
+      # This links your host folder to the container so data persists
+      - ./sqlite_data:/app/data
+    restart: always
